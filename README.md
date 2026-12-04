@@ -1,0 +1,32 @@
+# AWS Interview Labs
+
+Hands-on AWS labs built with Terraform, in us-east-2.
+
+## Lab 1: VPC (lab1-vpc)
+- VPC 10.10.0.0/16 across two availability zones
+- 2 public subnets routed to an internet gateway, 2 private subnets with no internet route
+- Security group with HTTPS in, all out
+- Subnets created with `for_each` over a map, so adding one doesn't shift the others
+- `default_tags` on the provider puts Project, Owner and ManagedBy on every resource
+
+## Lab 2: EC2 with no SSH (lab2-ec2)
+- Amazon Linux 2023, AMI ID read from the public SSM parameter
+- Access only through SSM Session Manager: no key pair, no port 22
+- IAM role with AmazonSSMManagedInstanceCore
+- IMDSv2 required, encrypted gp3 root disk
+- nginx installed by user-data
+- Reads VPC and subnet IDs from Lab 1 with `terraform_remote_state`
+
+## How to run
+~~~bash
+cd lab1-vpc && terraform init && terraform apply
+cd ../lab2-ec2
+echo 'my_ip = "YOUR_PUBLIC_IP"' > terraform.tfvars
+terraform init && terraform apply
+aws ssm start-session --target <instance_id>
+terraform destroy
+~~~
+
+## Notes
+- Local state is used for practice. In a team setup, state goes in S3 with locking, split per account and environment.
+- No NAT Gateway, to keep cost at zero. Private subnets would use a NAT Gateway or VPC endpoints in real use.
