@@ -30,3 +30,14 @@ terraform destroy
 ## Notes
 - Local state is used for practice. In a team setup, state goes in S3 with locking, split per account and environment.
 - No NAT Gateway, to keep cost at zero. Private subnets would use a NAT Gateway or VPC endpoints in real use.
+
+## Lab 3: Connecting two VPCs (lab3-tgw)
+- Second VPC (10.20.0.0/16) and a test server in each VPC
+- Transit Gateway version is in `tgw-version.tf.example`. On this account `CreateTransitGateway` is blocked by an explicit deny in a service control policy, which no IAM role inside the account can override
+- Working version uses VPC peering, with routes added in both directions as separate `aws_route` resources
+- Tested by pinging from server A (reached through SSM) to server B's private IP
+
+## Lab 6: Python and boto3 (lab6-python)
+- `vpc_inventory.py`: VPCs and subnets with CIDRs across regions, flags overlapping VPC ranges, skips regions it can't access
+- `cost_check.py`: read-only report of unattached EBS volumes, gp2 volumes, idle Elastic IPs and stopped instances
+- Uses paginators; credentials come from the CLI login, nothing hard-coded
