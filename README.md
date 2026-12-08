@@ -41,3 +41,10 @@ terraform destroy
 - `vpc_inventory.py`: VPCs and subnets with CIDRs across regions, flags overlapping VPC ranges, skips regions it can't access
 - `cost_check.py`: read-only report of unattached EBS volumes, gp2 volumes, idle Elastic IPs and stopped instances
 - Uses paginators; credentials come from the CLI login, nothing hard-coded
+
+## Lab 5: Terraform pipeline (lab5-bootstrap, lab5-network, .github/workflows)
+- GitHub Actions gets into AWS through OIDC, with no access keys stored in GitHub
+- The role's trust policy matches the token `sub` with GitHub's immutable owner and repo IDs, for pull requests and the main branch only. This was found by checking the failed `AssumeRoleWithWebIdentity` call in CloudTrail
+- State is in S3 with versioning, encryption, public access blocked, and native S3 lockfile locking (no DynamoDB table)
+- On a PR the pipeline runs fmt, validate and plan, and writes the plan to the run summary. On merge to main it applies that same plan file
+- A concurrency group stops two applies running at once
