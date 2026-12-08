@@ -12,3 +12,5 @@ override.tf.json
 .DS_Store
 .venv/
 __pycache__/
+**/lambda.zip
+**/out.json
