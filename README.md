@@ -48,3 +48,8 @@ terraform destroy
 - State is in S3 with versioning, encryption, public access blocked, and native S3 lockfile locking (no DynamoDB table)
 - On a PR the pipeline runs fmt, validate and plan, and writes the plan to the run summary. On merge to main it applies that same plan file
 - A concurrency group stops two applies running at once
+
+## Lab 9: Multi-provider Terraform (lab9-multiprovider, lab9-multicloud)
+- One VPC module with no provider block, called twice from the root: default AWS provider (us-east-2) and an aliased provider (us-west-2) passed in with `providers = { aws = aws.west }`
+- The us-west-2 plan fails on this account because a region-restriction SCP denies `ec2:DescribeAvailabilityZones`. Data sources read during plan, so a region block breaks plan, not just apply
+- `lab9-multicloud`: Azure VNet/NSG, GCP VPC/subnet/Cloud Router/firewall, OCI VCN/subnet/DRG, checked with `terraform validate` only
