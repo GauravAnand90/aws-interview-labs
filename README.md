@@ -53,3 +53,13 @@ terraform destroy
 - One VPC module with no provider block, called twice from the root: default AWS provider (us-east-2) and an aliased provider (us-west-2) passed in with `providers = { aws = aws.west }`
 - The us-west-2 plan fails on this account because a region-restriction SCP denies `ec2:DescribeAvailabilityZones`. Data sources read during plan, so a region block breaks plan, not just apply
 - `lab9-multicloud`: Azure VNet/NSG, GCP VPC/subnet/Cloud Router/firewall, OCI VCN/subnet/DRG, checked with `terraform validate` only
+
+## Lab 7: Office-hours scheduler (lab7-scheduler)
+- Lambda stops servers tagged `Schedule = office-hours` at 7 PM and starts them at 8 AM, weekdays, Pacific time, run by EventBridge Scheduler
+- The IAM policy only allows stop and start on instances with that tag (`aws:ResourceTag` condition), so a bug can't stop untagged servers
+- Running 55 of 168 hours a week cuts those servers' compute cost by about two thirds
+
+## Lab 10: DNS and API scripts (lab10-dns)
+- Private Route 53 zone `lab.internal` attached to the Lab 1 VPC
+- `dns_records.py`: list, UPSERT and DELETE A records with boto3, validates IPs, waits for INSYNC, comments every change batch for CloudTrail
+- `ip_ranges.py`: pulls AWS's published IP ranges with `requests` (timeout, retries with backoff), filters by service and region, or checks whether an IP belongs to AWS. Useful for firewall allowlists
