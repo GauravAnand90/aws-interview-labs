@@ -58,8 +58,8 @@ resource "aws_iam_role" "gha" {
         }
         StringLike = {
           "token.actions.githubusercontent.com:sub" = [
-            "repo:${local.repo}:pull_request",
-            "repo:${local.repo}:ref:refs/heads/main",
+            "repo:GauravAnand90@134037871/aws-interview-labs@1483040759:pull_request",
+            "repo:GauravAnand90@134037871/aws-interview-labs@1483040759:ref:refs/heads/main",
           ]
         }
       }
