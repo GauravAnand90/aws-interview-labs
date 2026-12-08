@@ -1,0 +1,36 @@
+spec_version: 2
+description: Self-service VPC with one private subnet, built from the torque-modules/vpc Terraform module
+
+inputs:
+  agent:
+    type: agent
+  vpc_name:
+    type: string
+    default: torque-vpc
+  vpc_cidr:
+    type: string
+    default: 10.40.0.0/16
+
+outputs:
+  vpc_id:
+    value: '{{ .grains.vpc.outputs.vpc_id }}'
+  subnet_id:
+    value: '{{ .grains.vpc.outputs.subnet_id }}'
+
+grains:
+  vpc:
+    kind: terraform
+    spec:
+      source:
+        store: aws-interview-labs
+        path: torque-modules/vpc
+      agent:
+        name: '{{ .inputs.agent }}'
+      authentication:
+        - aws-credentials
+      inputs:
+        - vpc_name: '{{ .inputs.vpc_name }}-{{ envId | downcase }}'
+        - vpc_cidr: '{{ .inputs.vpc_cidr }}'
+      outputs:
+        - vpc_id
+        - subnet_id
