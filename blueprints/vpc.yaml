@@ -20,6 +20,7 @@ outputs:
 grains:
   vpc:
     kind: terraform
+    tf-version: 1.5.5
     spec:
       source:
         store: aws-interview-labs
