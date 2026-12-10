@@ -26,8 +26,10 @@ grains:
         path: torque-modules/vpc
       agent:
         name: '{{ .inputs.agent }}'
-      authentication:
-        - aws-credentials
+      env-vars:
+        - AWS_ACCESS_KEY_ID: '{{ .params.aws_access_key_id }}'
+        - AWS_SECRET_ACCESS_KEY: '{{ .params.aws_secret_access_key }}'
+        - AWS_REGION: us-east-2
       inputs:
         - vpc_name: '{{ .inputs.vpc_name }}-{{ envId | downcase }}'
         - vpc_cidr: '{{ .inputs.vpc_cidr }}'
